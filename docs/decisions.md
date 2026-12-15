@@ -26,3 +26,29 @@
 | Внешний запрос или исполнение поля CSV как разметки | Нарушение автономности и целостности, высокий | V6, запрет внешних ресурсов, текстовый вывод, безопасный JSON |
 | Недостаток памяти, диска или незавершённая запись | Повреждённый повтор, средний | V7, обработка по частям, новая папка, незавершённый запуск не использовать |
 | Публикация локальных путей либо потеря атрибуции | Непригодный выпуск, высокий | V8, проверка содержимого фактического архива до публикации |
+
+### 2026-12-15 · SD-01.1 · Before scoring
+
+The original protocol is retained in Git. In experiment-protocol.md line 36,
+`1000/91285 ≈ 0,01096` becomes `1000/91285 ≈ 0,01095` (nearest five decimal places).
+The threshold stays at 92 cases. No outcome, hypothesis, period or decision threshold changed.
+
+* Freeze all variants before evaluation. The comparison uses the nearest even rounding of
+  distances and model scores. Historical M3 fractions use the same score rounding.
+* The omit variant skips May and August where applicable. Closed outcomes are
+  unknown only in the open variant. Excluding an anomalous row in the suspect
+  variant applies to selection, training and evaluation. C changes also apply to D1/D2.
+* The viewer labels training dates separately. January–June have no out-of-sample
+  model choices. July–August use development models and September–December use
+  final models. Using the final fit on its own training dates would show misleading decisions.
+* An optimization failure stops the comparison. The gradient check (maximum
+  absolute component below 0.00001 on mean loss) is a numerical guard in addition
+  to the solver's convergence check, not an accuracy claim. See
+  [scikit-learn 1.7 §1.1.11](https://scikit-learn.org/1.7/modules/linear_model.html#logistic-regression).
+* The SQL index points to full original records via month and record number. CSV
+  files are retained unchanged, using [Python csv](https://docs.python.org/3.12/library/csv.html)
+  and [SQLite](https://docs.python.org/3.12/library/sqlite3.html). The same event
+  lookup is avoided in the second count by querying the source index directly.
+* Decision criteria and sensitivity follow D4 and the public U.S. Army CBA Guide,
+  step 7, cited above. No monetary benefits are inferred. Codex assisted with
+  implementation, analysis, testing and documentation. No external replication.
