@@ -52,3 +52,10 @@ The threshold stays at 92 cases. No outcome, hypothesis, period or decision thre
 * Decision criteria and sensitivity follow D4 and the public U.S. Army CBA Guide,
   step 7, cited above. No monetary benefits are inferred. Codex assisted with
   implementation, analysis, testing and documentation. No external replication.
+
+2026-12-15 · SD-01.1, implementation revision 2 before final scoring.
+The first development fit finished, then the input check looked for the model
+digest at the wrong level in the manifest. No choices were scored. Accept the
+two documented inventory layouts, record the origin denominators by hour,
+month and station, and repeat the development run from fitting. Equations and
+decision criteria are unchanged.

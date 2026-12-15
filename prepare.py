@@ -106,6 +106,7 @@ def scenarios(g, config):
 def ready(folder, files):
     require(not (folder/'INCOMPLETE').exists(), 'Unfinished input')
     manifest = read(folder/'manifest.json')
+    manifest = manifest.get('files',manifest)
     for p in files:
         require(sha(p) == manifest[p.name], f'Changed input {p.name}')
 

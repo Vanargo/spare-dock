@@ -133,6 +133,15 @@ def tables(z, out, dates, days):
 
 def evaluate(args, months):
     result = {}
+    origins_by = {}
+    for month in months:
+        with np.load(args.prepared/f'{month}.npz') as raw:
+            k, a = np.nonzero(raw['status'][0]==0)
+            for label, groups in [('hour',k%32//2+6),('station',raw['ids'][a]),('month',np.full(len(k),month))]:
+                dest = origins_by.setdefault(label,{})
+                for group,n in zip(*np.unique(groups,return_counts=True)):
+                    dest[str(group)] = int(n)+dest.get(str(group),0)
+    save(args.out/'origins.json',origins_by)
     for name,cfg in VARIANTS.items():
         subset = [m for m in months if not(m==8 and name=='omit')]
         dates = [d for d in DAYS if d.month in subset]
