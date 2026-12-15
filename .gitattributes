@@ -1,0 +1,6 @@
+* -text
+*.md diff
+*.py diff
+*.html diff
+*.csv diff
+*.json diff
