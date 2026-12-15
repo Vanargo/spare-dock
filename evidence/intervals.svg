@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="624" viewBox="0 0 960 624">
+<rect width="960" height="624" fill="#f3f5ef" rx="14"/>
+<g font-family="system-ui,sans-serif" fill="#112e32" font-size="16">
+<text x="30" y="46" font-weight="700" font-size="25">Double failures per 1,000 complete cases · M4 minus M5</text>
+<text x="30" y="78">Dublin · Sep–Dec 2025 · dots show estimates, lines span the middle 95% of calendar repeats</text>
+<rect x="17" y="132" width="926" height="40" rx="7" fill="#d4eadf"/>
+<path d="M285.0 120v430" stroke="#6b8281" stroke-width="0.5"/>
+<text x="285.0" y="111" text-anchor="middle">-0.05</text>
+<path d="M375.0 120v430" stroke="#6b8281" stroke-width="2"/>
+<text x="375.0" y="111" text-anchor="middle">0.00</text>
+<path d="M465.0 120v430" stroke="#6b8281" stroke-width="0.5"/>
+<text x="465.0" y="111" text-anchor="middle">0.05</text>
+<path d="M555.0 120v430" stroke="#6b8281" stroke-width="0.5"/>
+<text x="555.0" y="111" text-anchor="middle">0.10</text>
+<path d="M645.0 120v430" stroke="#6b8281" stroke-width="0.5"/>
+<text x="645.0" y="111" text-anchor="middle">0.15</text>
+<path d="M735.0 120v430" stroke="#6b8281" stroke-width="0.5"/>
+<text x="735.0" y="111" text-anchor="middle">0.20</text>
+<path d="M825.0 120v430" stroke="#6b8281" stroke-width="0.5"/>
+<text x="825.0" y="111" text-anchor="middle">0.25</text>
+<text x="30" y="157">Main comparison</text>
+<path d="M297.77955002419185 152H396.1776915125019" stroke="#166756" stroke-width="4" stroke-linecap="round"/>
+<circle cx="355.2815358492633" cy="152" r="7" fill="#102e32"/>
+<text x="928" y="157" text-anchor="end">-0.011</text>
+<text x="30" y="199">300 m radius</text>
+<path d="M418.2525691731811 194H775.2243483724606" stroke="#166756" stroke-width="4" stroke-linecap="round"/>
+<circle cx="585.6593638087213" cy="194" r="7" fill="#102e32"/>
+<text x="928" y="199" text-anchor="end">+0.117</text>
+<text x="30" y="241">Two candidates</text>
+<path d="M410.1161699985951 236H599.1083114058603" stroke="#166756" stroke-width="4" stroke-linecap="round"/>
+<circle cx="497.72806966279" cy="236" r="7" fill="#102e32"/>
+<text x="928" y="241" text-anchor="end">+0.068</text>
+<text x="30" y="283">10 and 15 min</text>
+<path d="M375.0 278H516.7958475227117" stroke="#166756" stroke-width="4" stroke-linecap="round"/>
+<circle cx="419.8084439023176" cy="278" r="7" fill="#102e32"/>
+<text x="928" y="283" text-anchor="end">+0.025</text>
+<text x="30" y="325">20 and 25 min</text>
+<path d="M320.60532530870483 320H760.5086298135084" stroke="#166756" stroke-width="4" stroke-linecap="round"/>
+<circle cx="523.9983996468186" cy="320" r="7" fill="#102e32"/>
+<text x="928" y="325" text-anchor="end">+0.083</text>
+<text x="30" y="367">Omit May and August</text>
+<path d="M297.77955002419185 362H396.1776915125019" stroke="#166756" stroke-width="4" stroke-linecap="round"/>
+<circle cx="355.2815358492633" cy="362" r="7" fill="#102e32"/>
+<text x="928" y="367" text-anchor="end">-0.011</text>
+<text x="30" y="409">Omit suspect rows</text>
+<path d="M297.77948788424123 404H396.1779469135711" stroke="#166756" stroke-width="4" stroke-linecap="round"/>
+<circle cx="355.2813198369922" cy="404" r="7" fill="#102e32"/>
+<text x="928" y="409" text-anchor="end">-0.011</text>
+<text x="30" y="451">Closed as unknown</text>
+<path d="M297.77955002419185 446H396.1776915125019" stroke="#166756" stroke-width="4" stroke-linecap="round"/>
+<circle cx="355.2815358492633" cy="446" r="7" fill="#102e32"/>
+<text x="928" y="451" text-anchor="end">-0.011</text>
+<text x="30" y="493">C = 10</text>
+<path d="M315.3209569372876 488H435.3372348620323" stroke="#166756" stroke-width="4" stroke-linecap="round"/>
+<circle cx="375.0" cy="488" r="7" fill="#102e32"/>
+<text x="928" y="493" text-anchor="end">+0.000</text>
+<text x="30" y="535">C = 0.1</text>
+<path d="M297.77955002419185 530H396.1776915125019" stroke="#166756" stroke-width="4" stroke-linecap="round"/>
+<circle cx="355.2815358492633" cy="530" r="7" fill="#102e32"/>
+<text x="928" y="535" text-anchor="end">-0.011</text>
+<text x="30" y="572">Positive values favour M5. Candidate restrictions also change which cases are complete.</text>
+<text x="30" y="602" font-size="13">Dublin City Council · Dublinbikes API DCC · Sep–Dec 2025 · retrieved 2026-12-15 · SD-01.1 · CC BY 4.0</text></g></svg>

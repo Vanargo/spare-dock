@@ -1,0 +1,248 @@
+{
+  "identical": {
+    "dev/choices/choices.csv": "bc30d4b5a4726566bbde21882b805158b8f2f995a18e32f3c30c8dd40c05c621",
+    "dev/models/model.json": "8bd9863c6b971f7dc209e846858096b9f5b30d8ae74329b78f59e5932e9e2983",
+    "dev/results/daily.csv": "c0a7bdb4b97c2dca54f8732fadd4d27c688b76d63a073b1cda2fb0f1f422aaca",
+    "dev/results/groups.json": "7c2d30ea64b635f46c44a459e4bc2a90eea596b9a081e50db5a131563070f75b",
+    "dev/results/origins.json": "1fb6be4738442b087645e091073123db1d455e518f803b3a94f911eb63b5690f",
+    "dev/results/paired.csv": "aaa07742d1a2a4a31e95b1edda45d9b22563df7ebe4ed450c47aa1c588b4b2fb",
+    "dev/results/summary.json": "baa77b87f0c8a49d4fc1bf94bd7dfb18f9b5bd40575dc4d4d4e7147772ba1607",
+    "dev/verified/verification.json": "9eb866958493149897504fccf820dc8a12dbc042b8253ea48fb58c7e5d3db2f5",
+    "dev/viewer/spare-dock.html": "ae97e20dfd635c66326dc2fe2ba11fd1c2e229ab1b553e1539746c653d8f745e",
+    "final/choices/choices.csv": "96ebd5b2c7caca29cccaa92cc973b61e3118f6d75412195b2ae602f89c43b5a9",
+    "final/models/model.json": "51ef445751ec3f9e7f63853077602a63adbd32383468023a5233e33506e215f1",
+    "final/results/daily.csv": "41eca608330047bad6d41bad056cb9a2b9a47fcd48168c83c10a5655fab05fd6",
+    "final/results/groups.json": "60fe5bbe81308ff69b2830dbbdd815d40d0eb61d0fe27b4f7acfe5021933f358",
+    "final/results/origins.json": "d6ccff56470df81d1752a26e9602b37824eca8e67e744bc523e8690c5ce39a8e",
+    "final/results/paired.csv": "ca925001c5506def9de358e21e09080e337123243dd9b118926ffb53ff1b79e5",
+    "final/results/summary.json": "06120658916e93192c0d75a79bbbee4809166e3d827b270b8a6e971338acb411",
+    "final/verified/verification.json": "dacc1e843bff82fce51701f338d6158a35a264eed96e4c7b8707ff61f2a5233b",
+    "final/viewer/spare-dock.html": "1bd00b576b4d2de003d9c50199a601ec7533f02af2f2971765a789641a97c057"
+  },
+  "resources": {
+    "original": {
+      "bytes_including_csv": 3643070309,
+      "operations": [
+        {
+          "action": "check",
+          "bytes": 454756025,
+          "peak_bytes": 168169472,
+          "seconds": 275.531,
+          "stage": "input"
+        },
+        {
+          "action": "prepare",
+          "bytes": 40319139,
+          "peak_bytes": 69472256,
+          "seconds": 16.062,
+          "stage": "grid"
+        },
+        {
+          "action": "fit",
+          "bytes": 1849285,
+          "peak_bytes": 253681664,
+          "seconds": 25.937,
+          "stage": "dev/models"
+        },
+        {
+          "action": "choose",
+          "bytes": 682585685,
+          "peak_bytes": 294445056,
+          "seconds": 18.484,
+          "stage": "dev/choices"
+        },
+        {
+          "action": "seal",
+          "bytes": 5773,
+          "peak_bytes": 107810816,
+          "seconds": 1.75,
+          "stage": "dev/sealed"
+        },
+        {
+          "action": "evaluate",
+          "bytes": 11999350,
+          "peak_bytes": 238608384,
+          "seconds": 9.109,
+          "stage": "dev/results"
+        },
+        {
+          "action": "verify",
+          "bytes": 2151,
+          "peak_bytes": 386314240,
+          "seconds": 5.0,
+          "stage": "dev/verified"
+        },
+        {
+          "action": "export",
+          "bytes": 1992511,
+          "peak_bytes": 156938240,
+          "seconds": 3.297,
+          "stage": "dev/viewer"
+        },
+        {
+          "action": "fit",
+          "bytes": 1864906,
+          "peak_bytes": 300756992,
+          "seconds": 38.609,
+          "stage": "final/models"
+        },
+        {
+          "action": "choose",
+          "bytes": 1460583296,
+          "peak_bytes": 294154240,
+          "seconds": 39.344,
+          "stage": "final/choices"
+        },
+        {
+          "action": "seal",
+          "bytes": 7680,
+          "peak_bytes": 108335104,
+          "seconds": 2.766,
+          "stage": "final/sealed"
+        },
+        {
+          "action": "evaluate",
+          "bytes": 24167259,
+          "peak_bytes": 377098240,
+          "seconds": 17.844,
+          "stage": "final/results"
+        },
+        {
+          "action": "verify",
+          "bytes": 2158,
+          "peak_bytes": 387346432,
+          "seconds": 10.5,
+          "stage": "final/verified"
+        },
+        {
+          "action": "export",
+          "bytes": 5808437,
+          "peak_bytes": 181841920,
+          "seconds": 7.578,
+          "stage": "final/viewer"
+        }
+      ]
+    },
+    "repeat": {
+      "bytes_including_csv": 3643070309,
+      "operations": [
+        {
+          "action": "check",
+          "bytes": 454756025,
+          "peak_bytes": 161730560,
+          "seconds": 51.313,
+          "stage": "input"
+        },
+        {
+          "action": "prepare",
+          "bytes": 40319139,
+          "peak_bytes": 69632000,
+          "seconds": 15.938,
+          "stage": "grid"
+        },
+        {
+          "action": "fit",
+          "bytes": 1849285,
+          "peak_bytes": 255283200,
+          "seconds": 27.969,
+          "stage": "dev/models"
+        },
+        {
+          "action": "choose",
+          "bytes": 682585685,
+          "peak_bytes": 296173568,
+          "seconds": 20.61,
+          "stage": "dev/choices"
+        },
+        {
+          "action": "seal",
+          "bytes": 5773,
+          "peak_bytes": 108077056,
+          "seconds": 1.985,
+          "stage": "dev/sealed"
+        },
+        {
+          "action": "evaluate",
+          "bytes": 11999350,
+          "peak_bytes": 238895104,
+          "seconds": 9.016,
+          "stage": "dev/results"
+        },
+        {
+          "action": "verify",
+          "bytes": 2151,
+          "peak_bytes": 385970176,
+          "seconds": 5.609,
+          "stage": "dev/verified"
+        },
+        {
+          "action": "export",
+          "bytes": 1992511,
+          "peak_bytes": 157585408,
+          "seconds": 3.219,
+          "stage": "dev/viewer"
+        },
+        {
+          "action": "fit",
+          "bytes": 1864906,
+          "peak_bytes": 300236800,
+          "seconds": 35.828,
+          "stage": "final/models"
+        },
+        {
+          "action": "choose",
+          "bytes": 1460583296,
+          "peak_bytes": 294576128,
+          "seconds": 44.735,
+          "stage": "final/choices"
+        },
+        {
+          "action": "seal",
+          "bytes": 7680,
+          "peak_bytes": 108220416,
+          "seconds": 2.64,
+          "stage": "final/sealed"
+        },
+        {
+          "action": "evaluate",
+          "bytes": 24167259,
+          "peak_bytes": 376479744,
+          "seconds": 18.969,
+          "stage": "final/results"
+        },
+        {
+          "action": "verify",
+          "bytes": 2158,
+          "peak_bytes": 387211264,
+          "seconds": 9.734,
+          "stage": "final/verified"
+        },
+        {
+          "action": "export",
+          "bytes": 5808437,
+          "peak_bytes": 182013952,
+          "seconds": 7.015,
+          "stage": "final/viewer"
+        }
+      ]
+    }
+  },
+  "viewer": {
+    "dev": {
+      "dates": [
+        "2025-07-01"
+      ],
+      "eligible": 2421,
+      "observations": 7634
+    },
+    "final": {
+      "dates": [
+        "2025-09-01",
+        "2025-10-09",
+        "2025-10-11"
+      ],
+      "eligible": 7002,
+      "observations": 22399
+    }
+  }
+}
