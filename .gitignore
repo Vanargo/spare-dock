@@ -1,0 +1,14 @@
+# Local working material
+/AGENTS.md
+/CODEX_START.md
+/docs/start-review.md
+/data/
+/runs/
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+Server_Report_*.txt
+GitHub_Portfolio_Analysis.pdf
