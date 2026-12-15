@@ -84,21 +84,30 @@ def starts(k, a):
     return np.flatnonzero(np.r_[True, (k[1:] != k[:-1]) | (a[1:] != a[:-1])]) if len(k) else np.array([], int)
 
 
-def scenarios(g, config):
-    status = g['status'].copy()
+def candidates(g, config):
+    now = g['current'] == 0
     if config.get('clean'):
-        status[g['bad']] = -1
-    now = status[0] == 0
+        now &= ~g['suspect']
     k, a, b = select(now, g['matrix'], config.get('radius',600), config.get('limit',3))
     first = starts(k, a)
     x = dict(k=k.astype('i4'), a=g['ids'][a], b=g['ids'][b], d=g['matrix'][a,b],
              da=g['docks'][k,a], ca=g['cap'][k,a], db=g['docks'][k,b], cb=g['cap'][k,b])
+    return x, first, int(now.sum())
+
+
+def scenarios(g, config):
+    status = g['status'].copy()
+    if config.get('clean'):
+        status[g['bad']] = -1
+    x, first, origins = candidates(dict(g, current=status[0], suspect=status[0]<0), config)
+    k = x['k']
+    a, b = (np.searchsorted(g['ids'],x[n]) for n in ('a','b'))
     h = config.get('offset',15)//5 - 1
     if config.get('open_only'):
         status[status == 2] = -1
     A, B = status[h,k,a], status[h+1,k,b]
     full = np.logical_and.reduceat((A >= 0) & (B >= 0), first)
-    info = dict(origins=int(now.sum()), eligible=len(first), complete=int(full.sum()),
+    info = dict(origins=origins, eligible=len(first), complete=int(full.sum()),
                 days_complete=len(np.unique(k[first[full]]//32)))
     return x, (A, B, full, first), info
 
@@ -125,6 +134,8 @@ def prepare(src, out):
             info['training_pair_failures'] = int((mask & (A > 0) & (B > 0)).sum())
         compare(info, r)
         np.savez(out/f'{m}.npz', **g)
+        only_now = {k:v for k,v in g.items() if k not in ('status','bad')}
+        np.savez(out/f'now-{m}.npz', **only_now,current=g['status'][0],suspect=g['bad'][0])
         profile.append(dict(month=m, **info))
         print(m, info, flush=True)
     db.close()

@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from source import save, sha, read, require, REG, ROOT
-from prepare import VARIANTS, ready, scenarios
+from prepare import VARIANTS, ready, candidates
 from models import METHODS, choose, train
 
 
@@ -33,7 +33,7 @@ def finish(args, **kw):
 
 def grid_check(args):
     ready(args.prepared, [REG, args.source/'audit.json', args.source/'archive.db',
-                          *(args.prepared/f'{m}.npz' for m in range(1,13))])
+                          *(args.prepared/f'{prefix}{m}.npz' for m in range(1,13) for prefix in ('','now-'))])
     return sha(args.prepared/'manifest.json')
 
 
@@ -45,15 +45,15 @@ def decisions(args, months):
         writer = csv.writer(f)
         writer.writerow(['t','a','method','b','metres','raw','score','protocol'])
         for m in months:
-            with np.load(args.prepared/f'{m}.npz') as raw:
+            with np.load(args.prepared/f'now-{m}.npz') as raw:
                 g = dict(raw)
             for name,cfg in VARIANTS.items():
                 if name=='omit' and m==8:
                     continue
-                x, _, info = scenarios(g,cfg)
+                x, _, origins = candidates(g,cfg)
                 prediction = choose(x,g['times'],models[name])
                 np.savez(args.out/f'{name}-{m}.npz', **x, **prediction, times=g['times'],
-                         origins=info['origins'])
+                         origins=origins)
                 if name=='base':
                     t = g['times'].astype('U19')[x['k']].tolist()
                     a,b,d = (x[n].tolist() for n in ('a','b','d'))

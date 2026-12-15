@@ -59,3 +59,10 @@ digest at the wrong level in the manifest. No choices were scored. Accept the
 two documented inventory layouts, record the origin denominators by hour,
 month and station, and repeat the development run from fitting. Equations and
 decision criteria are unchanged.
+
+2026-12-15 · SD-01.1, implementation revision 3 before final scoring.
+In development the selection function received only current observations but
+its caller constructed (and discarded) an outcome table in memory. Give that
+caller a separate current-only file to prevent accidental access in later
+edits. Rebuild the grids and require identical July–August choices and scores
+before the final fit. No change to the protocol.

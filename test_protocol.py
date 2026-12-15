@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import numpy as np
 from source import save,sha
-from prepare import scenarios,ready
+from prepare import scenarios,ready,candidates
 from models import sigmoid, winners, choose, METHODS
 from evaluation import summary,bounds,blocks,verdict
 from independent import possible, independent_interval
@@ -26,6 +26,10 @@ class ProtocolTest(unittest.TestCase):
             model[name] = dict(columns=list(range(n)),mean=[0]*n,scale=[1]*n,beta=[.1]*n,intercept=0.)
         x, _, _ = scenarios(g,{})
         ref = choose(x,g['times'],model)
+        current = {k:v for k,v in g.items() if k!='status'}
+        current.update(current=g['status'][0],suspect=np.zeros((1,4),bool))
+        chosen,_,_ = candidates(current,{})
+        np.testing.assert_equal(choose(chosen,g['times'],model)['indices'],ref['indices'])
         for v in ([-1]*4, [1,-1,0,1], [1,0,-1,1]):
             g['status'][1:] = v
             y, _, _ = scenarios(g,{})
